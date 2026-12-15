@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hc-actor
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hcactorplanningboundary.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hc-actor")
+  (:iri-base "https://itonami.cloud/ns/hc-actor-planning-boundary#")
+
+  (class :hc-actor-planning-boundary/MurakumoPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:hc-actor-planning-boundary/DomainGovernedArtifact])
+    (:primary-key :hc-actor-planning-boundary/planId)
+    (:required [:hc-actor-planning-boundary/planId :hc-actor-planning-boundary/planVersion :hc-actor-planning-boundary/effectCount :hc-actor-planning-boundary/isDeterministic])
+    (:invariant "No function in the planning boundary may perform I/O, mutate state, or invoke external services.")
+    (:meaning "Enforces that murakumo functions are pure — they describe effects but never execute them."))
+
+  (class :hc-actor-planning-boundary/EffectDescription
+    (:extends [:kotoba/Resource])
+    (:implements [:hc-actor-planning-boundary/DomainGovernedArtifact])
+    (:primary-key :hc-actor-planning-boundary/effectId)
+    (:required [:hc-actor-planning-boundary/effectId :hc-actor-planning-boundary/effectKind :hc-actor-planning-boundary/payloadHash :hc-actor-planning-boundary/isReversible :hc-actor-planning-boundary/estimatedLatencyMs :hc-actor-planning-boundary/planId])
+    (:invariant "Every EffectDescription must be serializable and hashable without side effects.")
+    (:meaning "Represents an effect as data rather than as an executable operation."))
+
+  (class :hc-actor-planning-boundary/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:hc-actor-planning-boundary/DomainGovernedArtifact])
+    (:primary-key :hc-actor-planning-boundary/manifestId)
+    (:required [:hc-actor-planning-boundary/manifestId :hc-actor-planning-boundary/actorDid :hc-actor-planning-boundary/pipelineStages :hc-actor-planning-boundary/governanceLevel :hc-actor-planning-boundary/lastUpdated])
+    (:invariant "An ActorManifest must reference exactly one active DidDocument; a revoked DID invalidates the manifest.")
+    (:meaning "Binds the actor's DID to its governance manifest for verifiable identity."))
+
+  (class :hc-actor-planning-boundary/StorageProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:hc-actor-planning-boundary/DomainGovernedArtifact])
+    (:primary-key :hc-actor-planning-boundary/profileId)
+    (:required [:hc-actor-planning-boundary/profileId :hc-actor-planning-boundary/storageBackend :hc-actor-planning-boundary/retentionDays :hc-actor-planning-boundary/isEncrypted :hc-actor-planning-boundary/maxSizeBytes :hc-actor-planning-boundary/manifestId])
+    (:invariant "ContractTestSuite.allPassed must be true before any plan can be promoted to production.")
+    (:meaning "Ensures the planning boundary is fully covered by kotoba.test contract tests."))
+
+  (class :hc-actor-planning-boundary/ContractTestSuite
+    (:extends [:kotoba/Resource])
+    (:implements [:hc-actor-planning-boundary/DomainGovernedArtifact])
+    (:primary-key :hc-actor-planning-boundary/suiteId)
+    (:required [:hc-actor-planning-boundary/suiteId :hc-actor-planning-boundary/testCount :hc-actor-planning-boundary/assertionCount :hc-actor-planning-boundary/allPassed :hc-actor-planning-boundary/lastRunAt :hc-actor-planning-boundary/manifestId])
+    (:invariant "Every external dependency in deps.edn must specify an explicit :git/sha floor.")
+    (:meaning "Guarantees that dependency versions are pinned to prevent silent drift."))
+
+  (class :hc-actor-planning-boundary/DidDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:hc-actor-planning-boundary/DomainGovernedArtifact])
+    (:primary-key :hc-actor-planning-boundary/didId)
+    (:required [:hc-actor-planning-boundary/didId :hc-actor-planning-boundary/verificationMethodCount :hc-actor-planning-boundary/isRevoked :hc-actor-planning-boundary/publishedAt :hc-actor-planning-boundary/keyRotationCount :hc-actor-planning-boundary/manifestId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The published W3C Decentralized Identifier document for actor identity resolution."))
+
+  (relation :hc-actor-planning-boundary/planContainsEffect
+    (:from :hc-actor-planning-boundary/MurakumoPlan)
+    (:to :hc-actor-planning-boundary/EffectDescription)
+    (:foreign-key :hc-actor-planning-boundary/planId))
+
+  (relation :hc-actor-planning-boundary/manifestDeclaresActor
+    (:from :hc-actor-planning-boundary/ActorManifest)
+    (:to :hc-actor-planning-boundary/DidDocument)
+    (:foreign-key :hc-actor-planning-boundary/manifestId))
+
+  (relation :hc-actor-planning-boundary/manifestGovernsStorage
+    (:from :hc-actor-planning-boundary/ActorManifest)
+    (:to :hc-actor-planning-boundary/StorageProfile)
+    (:foreign-key :hc-actor-planning-boundary/manifestId))
+
+  (relation :hc-actor-planning-boundary/manifestValidatedBySuite
+    (:from :hc-actor-planning-boundary/ActorManifest)
+    (:to :hc-actor-planning-boundary/ContractTestSuite)
+    (:foreign-key :hc-actor-planning-boundary/manifestId))
+
+  (relation :hc-actor-planning-boundary/planEmitsEffect
+    (:from :hc-actor-planning-boundary/MurakumoPlan)
+    (:to :hc-actor-planning-boundary/EffectDescription)
+    (:foreign-key :hc-actor-planning-boundary/planId))
+
+  (action :hc-actor-planning-boundary/generate-murakumo-plan
+    (:target :hc-actor-planning-boundary/MurakumoPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes the pure murakumo planning function to produce a new effect-description plan from input parameters."))
+
+  (action :hc-actor-planning-boundary/validate-contract-suite
+    (:target :hc-actor-planning-boundary/ContractTestSuite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the kotoba.test suite against the current murakumo implementation and records pass/fail status."))
+
+  (action :hc-actor-planning-boundary/publish-did-document
+    (:target :hc-actor-planning-boundary/DidDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes or updates the W3C DID document in the well-known DID endpoint."))
+
+  (action :hc-actor-planning-boundary/update-storage-profile
+    (:target :hc-actor-planning-boundary/StorageProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies retention, encryption, or size constraints on the actor's storage profile."))
+
+  (action :hc-actor-planning-boundary/revise-actor-manifest
+    (:target :hc-actor-planning-boundary/ActorManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates pipeline stages or governance level in the actor-manifest.jsonld declaration."))
+
+)
