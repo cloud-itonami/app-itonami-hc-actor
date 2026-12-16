@@ -17,25 +17,32 @@ import type {
 
 export namespace EffectDescription {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectId'
-    | 'effectKind'
+    | 'effectType'
     | 'egressPermitted'
-    | 'estimatedLatencyMs'
+    | 'entityId'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'isReversible'
-    | 'payloadHash'
-    | 'planId'
+    | 'isDeterministic'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly emittingPlan: $SingleLinkAccessor<MurakumoPlan>;
-    readonly parentPlan: $SingleLinkAccessor<MurakumoPlan>;
+    readonly generatingPlan: $SingleLinkAccessor<MurakumoPlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,15 +52,9 @@ export namespace EffectDescription {
     /**
      *   property status: active
      *
-     *   display name: 'EffectId'
+     *   display name: 'EffectType'
      */
-    readonly effectId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectKind'
-     */
-    readonly effectKind: $PropType['string'] | undefined;
+    readonly effectType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +64,9 @@ export namespace EffectDescription {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedLatencyMs'
+     *   display name: 'EntityId'
      */
-    readonly estimatedLatencyMs: $PropType['integer'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,27 +76,39 @@ export namespace EffectDescription {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsReversible'
+     *   display name: 'IsDeterministic'
      */
-    readonly isReversible: $PropType['boolean'] | undefined;
+    readonly isDeterministic: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'PayloadDigest'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -129,16 +142,16 @@ export interface EffectDescription extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EffectDescription';
-  primaryKeyApiName: 'effectId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EffectDescription.ObjectSet;
     props: EffectDescription.Props;
     linksType: EffectDescription.Links;
     strictProps: EffectDescription.StrictProps;
-    requiredProps: 'effectId';
+    requiredProps: 'entityId';
     apiName: 'EffectDescription';
-    description: 'A declarative description of a single effect that the murakumo planner emits.';
+    description: 'Pure-functional description of an effect that hc.murakumo returns; never executed within this boundary.';
     displayName: 'Effect Description';
     icon: {
       type: 'blueprint';
@@ -147,19 +160,24 @@ export interface EffectDescription extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      emittingPlan: $ObjectMetadata.Link<MurakumoPlan, false>;
-      parentPlan: $ObjectMetadata.Link<MurakumoPlan, false>;
+      generatingPlan: $ObjectMetadata.Link<MurakumoPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'effectId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,15 +187,9 @@ export interface EffectDescription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectId'
+       *   display name: 'EffectType'
        */
-      effectId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectKind'
-       */
-      effectKind: $PropertyDef<'string', 'nullable', 'single'>;
+      effectType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +199,9 @@ export interface EffectDescription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedLatencyMs'
+       *   display name: 'EntityId'
        */
-      estimatedLatencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,27 +211,39 @@ export interface EffectDescription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsReversible'
+       *   display name: 'IsDeterministic'
        */
-      isReversible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'PayloadDigest'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,7 +259,7 @@ export interface EffectDescription extends $ObjectTypeDefinition {
     };
     rid: 'ri.EffectDescription';
     status: 'ACTIVE';
-    titleProperty: 'effectId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -245,7 +269,7 @@ export const EffectDescription = {
   type: 'object',
   apiName: 'EffectDescription',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'effectId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EffectDescription',

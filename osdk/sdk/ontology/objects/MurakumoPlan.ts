@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EffectDescription } from './EffectDescription.js';
+import type { ContractTestSuite } from './ContractTestSuite.js';
+import type { DidDocument } from './DidDocument.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +19,33 @@ import type {
 
 export namespace MurakumoPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectCount'
     | 'egressPermitted'
+    | 'entityId'
+    | 'estimatedCost'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'isDeterministic'
-    | 'planId'
-    | 'planVersion'
+    | 'ontologyVerificationState'
+    | 'planDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly effects: EffectDescription.ObjectSet;
-    readonly emittedEffects: EffectDescription.ObjectSet;
+    readonly authenticatingDid: $SingleLinkAccessor<DidDocument>;
+    readonly generatedEffects: EffectDescription.ObjectSet;
+    readonly validationSuites: ContractTestSuite.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +55,21 @@ export namespace MurakumoPlan {
     /**
      *   property status: active
      *
-     *   display name: 'EffectCount'
-     */
-    readonly effectCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstimatedCost'
+     */
+    readonly estimatedCost: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -61,27 +79,33 @@ export namespace MurakumoPlan {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDeterministic'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDeterministic: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'PlanDigest'
      */
-    readonly planId: $PropType['string'];
+    readonly planDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly planVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,16 +139,16 @@ export interface MurakumoPlan extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MurakumoPlan';
-  primaryKeyApiName: 'planId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MurakumoPlan.ObjectSet;
     props: MurakumoPlan.Props;
     linksType: MurakumoPlan.Links;
     strictProps: MurakumoPlan.StrictProps;
-    requiredProps: 'planId';
+    requiredProps: 'entityId';
     apiName: 'MurakumoPlan';
-    description: 'A pure plan record describing a sequence of effects to be executed by an external runtime.';
+    description: 'Generated planning artifact from the hc.murakumo pure-function boundary, describing intended effects.';
     displayName: 'Murakumo Plan';
     icon: {
       type: 'blueprint';
@@ -133,19 +157,26 @@ export interface MurakumoPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      effects: $ObjectMetadata.Link<EffectDescription, true>;
-      emittedEffects: $ObjectMetadata.Link<EffectDescription, true>;
+      authenticatingDid: $ObjectMetadata.Link<DidDocument, false>;
+      generatedEffects: $ObjectMetadata.Link<EffectDescription, true>;
+      validationSuites: $ObjectMetadata.Link<ContractTestSuite, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'planId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -155,15 +186,21 @@ export interface MurakumoPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectCount'
-       */
-      effectCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstimatedCost'
+       */
+      estimatedCost: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,27 +210,33 @@ export interface MurakumoPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDeterministic'
+       *   display name: 'OntologyVerificationState'
        */
-      isDeterministic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'PlanDigest'
        */
-      planId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      planDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      planVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,7 +252,7 @@ export interface MurakumoPlan extends $ObjectTypeDefinition {
     };
     rid: 'ri.MurakumoPlan';
     status: 'ACTIVE';
-    titleProperty: 'planId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -219,7 +262,7 @@ export const MurakumoPlan = {
   type: 'object',
   apiName: 'MurakumoPlan',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'planId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MurakumoPlan',

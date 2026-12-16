@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateContractSuite {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allPassed: {
-      displayName: 'AllPassed';
+    allPassing: {
+      displayName: 'AllPassing';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
@@ -22,6 +22,12 @@ export namespace validateContractSuite {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -34,6 +40,12 @@ export namespace validateContractSuite {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,16 +65,16 @@ export namespace validateContractSuite {
       nullable: true;
       type: 'timestamp';
     };
-    manifestId: {
-      displayName: 'ManifestId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    suiteId: {
-      displayName: 'SuiteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     testCount: {
@@ -86,16 +98,20 @@ export namespace validateContractSuite {
   };
 
   /**
-   * Runs the kotoba.test suite against the current murakumo implementation and records pass/fail status.
+   * Runs the contract test suite against the current murakumo boundary and records pass/fail status.
    */
   export interface Params {
-    readonly allPassed: ActionParam.PrimitiveType<'boolean'>;
+    readonly allPassing: ActionParam.PrimitiveType<'boolean'>;
 
     readonly assertionCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -103,9 +119,9 @@ export namespace validateContractSuite {
 
     readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly manifestId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly suiteId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly testCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +133,7 @@ export namespace validateContractSuite {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the kotoba.test suite against the current murakumo implementation and records pass/fail status.
+     * Runs the contract test suite against the current murakumo boundary and records pass/fail status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateContractSuite.Params,
@@ -132,21 +148,23 @@ export namespace validateContractSuite {
 }
 
 /**
- * Runs the kotoba.test suite against the current murakumo implementation and records pass/fail status.
+ * Runs the contract test suite against the current murakumo boundary and records pass/fail status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} allPassed
+ * @param {ActionParam.PrimitiveType<"boolean">} allPassing
  * @param {ActionParam.PrimitiveType<"integer">} assertionCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
- * @param {ActionParam.PrimitiveType<"string">} [manifestId]
- * @param {ActionParam.PrimitiveType<"string">} suiteId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} testCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,8 +172,8 @@ export namespace validateContractSuite {
 export interface validateContractSuite extends ActionDefinition<validateContractSuite.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateContractSuite';
-    description: 'Runs the kotoba.test suite against the current murakumo implementation and records pass/fail status.';
-    displayName: 'Validate Contract Test Suite';
+    description: 'Runs the contract test suite against the current murakumo boundary and records pass/fail status.';
+    displayName: 'Validate Contract Suite';
     modifiedEntities: {
       ContractTestSuite: {
         created: true;

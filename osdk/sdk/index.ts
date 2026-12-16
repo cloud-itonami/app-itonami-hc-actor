@@ -15,7 +15,9 @@ export {
   ContractTestSuite,
   DidDocument,
   EffectDescription,
+  RepositoryAnchor,
   MurakumoPlan,
+  SekaiShushuDomain,
   StorageProfile,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

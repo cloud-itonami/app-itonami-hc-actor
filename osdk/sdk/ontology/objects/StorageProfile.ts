@@ -17,16 +17,17 @@ import type {
 
 export namespace StorageProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEncrypted'
-    | 'manifestId'
-    | 'maxSizeBytes'
-    | 'profileId'
+    | 'ontologyVerificationState'
+    | 'profileName'
+    | 'repositoryAnchorId'
     | 'retentionDays'
-    | 'storageBackend'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +36,12 @@ export namespace StorageProfile {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +57,12 @@ export namespace StorageProfile {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -62,27 +75,21 @@ export namespace StorageProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsEncrypted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEncrypted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'ProfileName'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly profileName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxSizeBytes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxSizeBytes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProfileId'
-     */
-    readonly profileId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +99,9 @@ export namespace StorageProfile {
     /**
      *   property status: active
      *
-     *   display name: 'StorageBackend'
+     *   display name: 'StatusLabel'
      */
-    readonly storageBackend: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +135,16 @@ export interface StorageProfile extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'StorageProfile';
-  primaryKeyApiName: 'profileId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: StorageProfile.ObjectSet;
     props: StorageProfile.Props;
     linksType: StorageProfile.Links;
     strictProps: StorageProfile.StrictProps;
-    requiredProps: 'profileId';
+    requiredProps: 'entityId';
     apiName: 'StorageProfile';
-    description: 'EDN-declared storage profile governing persistence characteristics for the actor.';
+    description: 'Declared storage profile for the actor boundary, governing persistence characteristics.';
     displayName: 'Storage Profile';
     icon: {
       type: 'blueprint';
@@ -146,18 +153,24 @@ export interface StorageProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       governingManifest: $ObjectMetadata.Link<ActorManifest, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'profileId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +186,12 @@ export interface StorageProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -185,27 +204,21 @@ export interface StorageProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEncrypted'
+       *   display name: 'OntologyVerificationState'
        */
-      isEncrypted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'ProfileName'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      profileName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxSizeBytes'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProfileId'
-       */
-      profileId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +228,9 @@ export interface StorageProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StorageBackend'
+       *   display name: 'StatusLabel'
        */
-      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +246,7 @@ export interface StorageProfile extends $ObjectTypeDefinition {
     };
     rid: 'ri.StorageProfile';
     status: 'ACTIVE';
-    titleProperty: 'profileId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +256,7 @@ export const StorageProfile = {
   type: 'object',
   apiName: 'StorageProfile',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'profileId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.StorageProfile',
