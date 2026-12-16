@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ActorManifest } from './ActorManifest.js';
+import type { MurakumoPlan } from './MurakumoPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,32 @@ import type {
 
 export namespace DidDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didId'
+    | 'didValue'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRevoked'
-    | 'keyRotationCount'
-    | 'manifestId'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verificationMethodCount';
 
   export interface Links {
+    readonly authenticatedPlans: MurakumoPlan.ObjectSet;
     readonly declaringManifest: $SingleLinkAccessor<ActorManifest>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +53,21 @@ export namespace DidDocument {
     /**
      *   property status: active
      *
-     *   display name: 'DidId'
+     *   display name: 'DidValue'
      */
-    readonly didId: $PropType['string'];
+    readonly didValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,27 +83,21 @@ export namespace DidDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsRevoked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRevoked: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'KeyRotationCount'
-     */
-    readonly keyRotationCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ManifestId'
-     */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +137,16 @@ export interface DidDocument extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DidDocument';
-  primaryKeyApiName: 'didId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DidDocument.ObjectSet;
     props: DidDocument.Props;
     linksType: DidDocument.Links;
     strictProps: DidDocument.StrictProps;
-    requiredProps: 'didId';
+    requiredProps: 'entityId';
     apiName: 'DidDocument';
-    description: 'The published W3C Decentralized Identifier document for actor identity resolution.';
+    description: 'Published Decentralized Identifier document establishing actor identity for the murakumo boundary.';
     displayName: 'DID Document';
     icon: {
       type: 'blueprint';
@@ -146,18 +155,25 @@ export interface DidDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      authenticatedPlans: $ObjectMetadata.Link<MurakumoPlan, true>;
       declaringManifest: $ObjectMetadata.Link<ActorManifest, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'didId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +183,21 @@ export interface DidDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidId'
+       *   display name: 'DidValue'
        */
-      didId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      didValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +213,21 @@ export interface DidDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRevoked'
+       *   display name: 'OntologyVerificationState'
        */
-      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'KeyRotationCount'
-       */
-      keyRotationCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ManifestId'
-       */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +249,7 @@ export interface DidDocument extends $ObjectTypeDefinition {
     };
     rid: 'ri.DidDocument';
     status: 'ACTIVE';
-    titleProperty: 'didId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +259,7 @@ export const DidDocument = {
   type: 'object',
   apiName: 'DidDocument',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'didId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DidDocument',

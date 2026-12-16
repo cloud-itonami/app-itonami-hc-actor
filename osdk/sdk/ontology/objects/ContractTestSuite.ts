@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorManifest } from './ActorManifest.js';
+import type { MurakumoPlan } from './MurakumoPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,44 @@ import type {
 
 export namespace ContractTestSuite {
   export type PropertyKeys =
-    | 'allPassed'
+    | 'allPassing'
     | 'assertionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'lastRunAt'
-    | 'manifestId'
-    | 'suiteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'testCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly validatedPlan: $SingleLinkAccessor<MurakumoPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllPassed'
+     *   display name: 'AllPassing'
      */
-    readonly allPassed: $PropType['boolean'] | undefined;
+    readonly allPassing: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'AssertionCount'
      */
     readonly assertionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +67,12 @@ export namespace ContractTestSuite {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +94,15 @@ export namespace ContractTestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuiteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly suiteId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ContractTestSuite';
-  primaryKeyApiName: 'suiteId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ContractTestSuite.ObjectSet;
     props: ContractTestSuite.Props;
     linksType: ContractTestSuite.Links;
     strictProps: ContractTestSuite.StrictProps;
-    requiredProps: 'suiteId';
+    requiredProps: 'entityId';
     apiName: 'ContractTestSuite';
-    description: 'A kotoba.test-based test suite validating the murakumo planning boundary contracts.';
+    description: 'Collection of contract tests validating the murakumo planning boundary (9 tests / 239 assertions).';
     displayName: 'Contract Test Suite';
     icon: {
       type: 'blueprint';
@@ -146,30 +160,36 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      validatedPlan: $ObjectMetadata.Link<MurakumoPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'suiteId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllPassed'
+       *   display name: 'AllPassing'
        */
-      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      allPassing: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AssertionCount'
        */
       assertionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +202,12 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +229,15 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuiteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      suiteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface ContractTestSuite extends $ObjectTypeDefinition {
     };
     rid: 'ri.ContractTestSuite';
     status: 'ACTIVE';
-    titleProperty: 'suiteId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const ContractTestSuite = {
   type: 'object',
   apiName: 'ContractTestSuite',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'suiteId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ContractTestSuite',

@@ -3,7 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DidDocument } from './DidDocument.js';
 import type { StorageProfile } from './StorageProfile.js';
-import type { ContractTestSuite } from './ContractTestSuite.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +20,41 @@ import type {
 
 export namespace ActorManifest {
   export type PropertyKeys =
-    | 'actorDid'
+    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceLevel'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'manifestId'
-    | 'pipelineStages'
+    | 'lastRevisedAt'
+    | 'ontologyVerificationState'
+    | 'pipelineVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly didDocuments: DidDocument.ObjectSet;
-    readonly storageProfiles: StorageProfile.ObjectSet;
-    readonly testSuites: ContractTestSuite.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly declaredDidDocuments: DidDocument.ObjectSet;
+    readonly governedStorageProfiles: StorageProfile.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDid'
+     *   display name: 'ActorId'
      */
-    readonly actorDid: $PropType['string'] | undefined;
+    readonly actorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +67,12 @@ export namespace ActorManifest {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,21 +94,27 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastRevisedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastRevisedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PipelineStages'
+     *   display name: 'PipelineVersion'
      */
-    readonly pipelineStages: $PropType['string'] | undefined;
+    readonly pipelineVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,16 +148,16 @@ export interface ActorManifest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ActorManifest';
-  primaryKeyApiName: 'manifestId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ActorManifest.ObjectSet;
     props: ActorManifest.Props;
     linksType: ActorManifest.Links;
     strictProps: ActorManifest.StrictProps;
-    requiredProps: 'manifestId';
+    requiredProps: 'entityId';
     apiName: 'ActorManifest';
-    description: 'The JSON-LD manifest declaring actor identity, pipeline stages, and governance constraints.';
+    description: 'Declarative identity, pipeline, and governance manifest for the hc.murakumo actor boundary.';
     displayName: 'Actor Manifest';
     icon: {
       type: 'blueprint';
@@ -143,26 +166,33 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      didDocuments: $ObjectMetadata.Link<DidDocument, true>;
-      storageProfiles: $ObjectMetadata.Link<StorageProfile, true>;
-      testSuites: $ObjectMetadata.Link<ContractTestSuite, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      declaredDidDocuments: $ObjectMetadata.Link<DidDocument, true>;
+      governedStorageProfiles: $ObjectMetadata.Link<StorageProfile, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'manifestId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDid'
+       *   display name: 'ActorId'
        */
-      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,6 +205,12 @@ export interface ActorManifest extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +232,27 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastRevisedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRevisedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PipelineStages'
+       *   display name: 'PipelineVersion'
        */
-      pipelineStages: $PropertyDef<'string', 'nullable', 'single'>;
+      pipelineVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,7 +268,7 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     rid: 'ri.ActorManifest';
     status: 'ACTIVE';
-    titleProperty: 'manifestId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -236,7 +278,7 @@ export const ActorManifest = {
   type: 'object',
   apiName: 'ActorManifest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'manifestId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ActorManifest',
